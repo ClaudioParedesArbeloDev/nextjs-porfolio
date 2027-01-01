@@ -47,7 +47,7 @@ export default function Projects() {
                             </div>
 
                             
-                            <h2 className="text-xl md:text-2xl font-bold mb-3 group-hover:text-blue-400 transition">
+                            <h2 className="text-xl md:text-2xl font-bold mb-3 text-white group-hover:text-blue-400 transition">
                                 {project.title}
                             </h2>
 

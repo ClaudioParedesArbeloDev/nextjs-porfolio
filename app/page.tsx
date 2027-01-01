@@ -6,7 +6,11 @@ export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   
-  const courses = await prisma.courses.findMany();
+  // Si la base no responde, la portada se muestra igual, con un aviso.
+  const courses = await prisma.courses.findMany().catch((error: unknown) => {
+    console.error('No se pudieron leer los cursos:', error);
+    return null;
+  });
 
   return (
     <div className="min-h-screen bg-background py-12 px-6">
@@ -16,7 +20,7 @@ export default async function Home() {
         </h1>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {courses.map((course) => {
+          {courses?.map((course) => {
             const price = course.price ? Number(course.price) : 0;   
 
             return (
@@ -43,9 +47,11 @@ export default async function Home() {
           })}
         </div>
 
-        {courses.length === 0 && (
+        {!courses?.length && (
           <p className="text-center text-text-secondary text-xl mt-20">
-            No hay cursos disponibles por el momento.
+            {courses
+              ? "No hay cursos disponibles por el momento."
+              : "Los cursos no se pueden cargar en este momento."}
           </p>
         )}
       </div>
