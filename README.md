@@ -14,7 +14,11 @@
 </p>
 
 <p align="center">
-  <a href="#-español">Español</a> · <a href="#-english">English</a>
+  <a href="https://nextjs-porfolio-gamma.vercel.app"><b>🌐 Ver online / Live site</b></a> · <a href="#-español">Español</a> · <a href="#-english">English</a>
+</p>
+
+<p align="center">
+  <img src="docs/proyectos.png" alt="Página de proyectos del portfolio / Projects page" width="800" />
 </p>
 
 ---
