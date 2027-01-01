@@ -1,6 +1,9 @@
 import {prisma} from '@/lib/prisma';
 import Link from 'next/link';
 
+// Los cursos se leen de la base en cada visita, no al compilar.
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
   
   const courses = await prisma.courses.findMany();
